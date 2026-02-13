@@ -1,0 +1,3 @@
+__pycache__/
+*.pyc
+base_datos/*.json

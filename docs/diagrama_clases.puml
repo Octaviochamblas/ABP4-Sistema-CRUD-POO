@@ -1,0 +1,181 @@
+@startuml name
+
+' ============================
+' ABP4 - Sistema CRUD (JSON)
+' Clientes / Productos / Trabajadores
+' Diagrama de clases (PlantUML)
+' Basado en los MENÚS enviados por Daniela
+' ============================
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+' ============================
+' MODELOS
+' ============================
+package "modelos" {
+
+  class Persona {
+    +nombre: str
+    +apellido: str
+    +nombre_completo(): str
+  }
+
+  class Cliente {
+    +correo: str
+    +cliente_id: int
+    +actualizar(**kwargs): void
+    +resumen(): str
+  }
+
+  class Producto {
+    +producto_id: int
+    +nombre: str
+    +precio: float
+    +actualizar(**kwargs): void
+  }
+
+  class Trabajador {
+    +trabajador_id: int
+    +nombre: str
+    +apellido: str
+    +correo: str
+    +cargo: str
+    +nombre_completo(): str
+    +actualizar(**kwargs): void
+  }
+
+  Persona <|-- Cliente
+}
+
+' ============================
+' SERVICIOS
+' ============================
+package "servicios" {
+
+  class ClientesServicios {
+    -ruta_json: str
+    -_data: dict
+    -_clientes: List<Cliente>
+
+    +crear_cliente(nombre: str, apellido: str, correo: str): Cliente
+    +listar(): List<Cliente>
+
+    +editar_cliente(cliente_id: int, **kwargs): Cliente
+    +eliminar_cliente(cliente_id: int): void
+
+    +buscar_por_id(cliente_id: int): Cliente?
+    +buscar_por_correo(correo: str): Cliente?
+    +buscar_por_nombre(nombre: str): List<Cliente>
+    +buscar_por_apellido(apellido: str): List<Cliente>
+
+    --
+    -_cargar_data(): dict
+    -_guardar_data(): void
+    -_hidratar(lista: List<dict>): List<Cliente>
+    -_nuevo_id(): int
+    -_correo_valido(correo: str): bool
+  }
+
+  class ProductosServicios {
+    -ruta_json: str
+    -_data: dict
+    -_productos: List<Producto>
+
+    +crear_producto(nombre: str, precio: float): Producto
+    +listar(): List<Producto>
+
+    +editar_producto(producto_id: int, **kwargs): Producto
+    +eliminar_producto(producto_id: int): void
+
+    +buscar_por_id(producto_id: int): Producto?
+    +buscar_por_nombre(nombre: str): Producto?
+    +buscar_por_precio(precio: float): List<Producto>
+    +buscar_por_rango_precio(minimo: float, maximo: float): List<Producto>
+
+    +total_productos(): int
+
+    --
+    -_cargar_data(): dict
+    -_guardar_data(): void
+    -_hidratar(lista: List<dict>): List<Producto>
+    -_nuevo_id(): int
+  }
+
+  class TrabajadoresServicios {
+    -ruta_json: str
+    -_data: dict
+    -_trabajadores: List<Trabajador>
+
+    +crear_trabajador(nombre: str, apellido: str, correo: str, cargo: str): Trabajador
+    +listar(): List<Trabajador>
+
+    +editar_trabajador(trabajador_id: int, **kwargs): Trabajador
+    +eliminar_trabajador(trabajador_id: int): void
+
+    +buscar_por_id(trabajador_id: int): Trabajador?
+    +buscar_por_correo(correo: str): Trabajador?
+    +buscar_por_nombre(nombre: str): List<Trabajador>
+    +buscar_por_apellido(apellido: str): List<Trabajador>
+
+    +total_trabajadores(): int
+
+    --
+    -_cargar_data(): dict
+    -_guardar_data(): void
+    -_hidratar(lista: List<dict>): List<Trabajador>
+    -_nuevo_id(): int
+    -_correo_valido(correo: str): bool
+  }
+
+  ' Persistencia conceptual (JSON)
+  class JsonStore <<data>> {
+    +path: str
+    +ultimo_id: int
+    +items: list
+  }
+}
+
+' ============================
+' MENÚS (UI / Presentación)
+' ============================
+package "menus" {
+
+  class menu_cliente {
+    +menu_clientes(servicio: ClientesServicios): void
+    +pedir_int(msg: str): int
+  }
+
+  class menu_producto {
+    +menu_productos(servicio: ProductosServicios): void
+    +pedir_int(msg: str): int
+  }
+
+  class menu_trabajador {
+    +menu_trabajadores(servicio: TrabajadoresServicios): void
+    +pedir_int(msg: str): int
+    +imprimir_trabajador(t: Trabajador): void
+  }
+}
+
+' ============================
+' RELACIONES
+' ============================
+
+' Servicios gestionan colecciones de modelos
+ClientesServicios "1" o-- "0..*" Cliente : gestiona
+ProductosServicios "1" o-- "0..*" Producto : gestiona
+TrabajadoresServicios "1" o-- "0..*" Trabajador : gestiona
+
+' Menús dependen de servicios
+menu_cliente ..> ClientesServicios
+menu_producto ..> ProductosServicios
+menu_trabajador ..> TrabajadoresServicios
+menu_trabajador ..> Trabajador : imprime
+
+' Servicios leen/escriben JSON (conceptual)
+ClientesServicios ..> JsonStore : lee/escribe
+ProductosServicios ..> JsonStore : lee/escribe
+TrabajadoresServicios ..> JsonStore : lee/escribe
+
+@enduml
