@@ -31,35 +31,36 @@ D → Delete   (Eliminar)
 
 ## 🏗 Estructura del proyecto
 
+```
 proyecto/
-│
 ├── modelos/
-│ ├── clientes.py
-│ ├── productos.py
-│ └── trabajadores.py
+│   ├── clientes.py
+│   ├── productos.py
+│   └── trabajadores.py
 │
 ├── servicios/
-│ ├── clientes_servicios.py
-│ ├── productos_servicios.py
-│ ├── trabajadores_servicios.py
-│ └── errores.py
+│   ├── clientes_servicios.py
+│   ├── productos_servicios.py
+│   ├── trabajadores_servicios.py
+│   └── errores.py
 │
 ├── menus/
-│ ├── menu_clientes.py
-│ ├── menu_productos.py
-│ └── menu_trabajadores.py
+│   ├── menu_clientes.py
+│   ├── menu_productos.py
+│   └── menu_trabajadores.py
 │
 ├── base_datos/
-│ ├── clientes.json
-│ ├── productos.json
-│ └── trabajadores.json
+│   ├── clientes.json
+│   ├── productos.json
+│   └── trabajadores.json
 │
 ├── docs/
-│ ├── pregunta.md
-│ └── diagrama_clases.puml
+│   ├── pregunta.md
+│   └── diagrama_clases.puml
 │
 ├── main.py
 └── README.md
+```
 
 
 ---
