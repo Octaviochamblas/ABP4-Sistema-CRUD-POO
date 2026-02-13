@@ -97,7 +97,3 @@ python main.py
 - Gestión estructurada de errores
 
 ---
-
-## 👨‍🏫 Autor
-
-Proyecto académico desarrollado para el módulo ABP 4.
